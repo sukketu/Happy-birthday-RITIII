@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, THE GREAT!✨</title>
+    <!-- Modern Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Sacramento&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background Magical Gradients & Canvas for Confetti -->
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+    <div class="ambient-stars" id="ambient-stars"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- HOLOGRAPHIC STICKER CANVAS / OVERLAY (Peels from Gift 2 and stays on screen) -->
+    <div id="active-sticker-container" class="active-sticker-container"></div>
+
+    <!-- ================= PAGE 1: PASSCODE LOCKSCREEN ================= -->
+    <section id="page-lockscreen" class="page active">
+        <div class="lockscreen-card glass">
+            <div class="lock-header">
+                <div class="lock-icon-wrapper">
+                    <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+                <h1 class="birthday-teaser">A Magical Surprise Awaits...</h1>
+                <p class="lock-hint">Enter your secret passcode to unlock your gift</p>
+            </div>
+
+            <!-- Dot Indicators -->
+            <div class="passcode-dots" id="passcode-dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+
+            <!-- Keypad Grid -->
+            <div class="keypad">
+                <button class="key-btn" data-value="1">1</button>
+                <button class="key-btn" data-value="2">2</button>
+                <button class="key-btn" data-value="3">3</button>
+                <button class="key-btn" data-value="4">4</button>
+                <button class="key-btn" data-value="5">5</button>
+                <button class="key-btn" data-value="6">6</button>
+                <button class="key-btn" data-value="7">7</button>
+                <button class="key-btn" data-value="8">8</button>
+                <button class="key-btn" data-value="9">9</button>
+                <button class="key-btn action-btn" data-action="clear" aria-label="Clear">C</button>
+                <button class="key-btn" data-value="0">0</button>
+                <button class="key-btn action-btn" data-action="back" aria-label="Backspace">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="backspace-icon">
+                        <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0 -2-2z"></path>
+                        <line x1="18" y1="9" x2="12" y2="15"></line>
+                        <line x1="12" y1="9" x2="18" y2="15"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="clue-tip">
+                <span>Psst... Hint: It's the password you were given! 🎂 (1468)</span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= PAGE 2: INTERACTIVE GIFTS ================= -->
+    <section id="page-dashboard" class="page">
+        <div class="container">
+            <header class="dashboard-header text-center">
+                <h1 class="title-main">Happy Birthday, My Bestie! ✨</h1>
+                <p class="subtitle">I have prepared three magical gifts just for you. Open them one by one!</p>
+            </header>
+
+            <div class="gifts-grid">
+                <!-- Gift 1: The Wishing Letter -->
+                <div class="gift-card glass" id="gift-card-1">
+                    <div class="gift-box-wrapper">
+                        <div class="gift-box text-center" id="gift-1-box">
+                            <div class="gift-lid"></div>
+                            <div class="gift-body">
+                                <div class="ribbon-horizontal"></div>
+                                <div class="ribbon-vertical"></div>
+                                <div class="bow"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gift-info text-center">
+                        <span class="gift-badge">Gift 01</span>
+                        <h2 class="gift-title">A Heartfelt Wish</h2>
+                        <p class="gift-desc">A little letter expressing how much you mean to me.</p>
+                        <button class="btn-open-gift" id="btn-gift-1">Unwrap Gift</button>
+                    </div>
+                </div>
+
+                <!-- Gift 2: Holographic Sticker -->
+                <div class="gift-card glass" id="gift-card-2">
+                    <div class="gift-box-wrapper">
+                        <div class="gift-box text-center" id="gift-2-box">
+                            <div class="gift-lid"></div>
+                            <div class="gift-body">
+                                <div class="ribbon-horizontal"></div>
+                                <div class="ribbon-vertical"></div>
+                                <div class="bow"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gift-info text-center">
+                        <span class="gift-badge">Gift 02</span>
+                        <h2 class="gift-title">Magic Sticker</h2>
+                        <p class="gift-desc">Peel this glowing sticker and place it anywhere you'd like!</p>
+                        <button class="btn-open-gift" id="btn-gift-2">Unwrap Gift</button>
+                    </div>
+                </div>
+
+                <!-- Gift 3: Interactive Birthday Cake -->
+                <div class="gift-card glass" id="gift-card-3">
+                    <div class="gift-box-wrapper">
+                        <div class="gift-box text-center" id="gift-3-box">
+                            <div class="gift-lid"></div>
+                            <div class="gift-body">
+                                <div class="ribbon-horizontal"></div>
+                                <div class="ribbon-vertical"></div>
+                                <div class="bow"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gift-info text-center">
+                        <span class="gift-badge">Gift 03</span>
+                        <h2 class="gift-title">Sweet Celebration</h2>
+                        <p class="gift-desc">Make a secret wish and blow out the birthday candles!</p>
+                        <button class="btn-open-gift" id="btn-gift-3">Unwrap Gift</button>
+                    </div>
+                </div>
+
+                <!-- MUTE / PLAY MUSIC CONTROLS (Floating widget after unlocked) -->
+                <div class="gift-card glass" id="gift-card-4">
+                    <div class="gift-box-wrapper">
+                        <div class="gift-photos"
+                            style="display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; padding: 10px;">
+                            <img src="assets/IMG-20260529-WA0005.png" alt="Photo 1" class="gift-photo"
+                                style="width: 48%; height: auto;" />
+                            <img src="assets/IMG-20260529-WA0006.png" alt="Photo 2" class="gift-photo"
+                                style="width: 48%; height: auto;" />
+                            <img src="assets/IMG-20260529-WA0007.png" alt="Photo 3" class="gift-photo"
+                                style="width: 48%; height: auto;" />
+                            <img src="assets/WhatsApp Image 2026-05-29 at 1.10.23 PM.jpeg" alt="Photo 4"
+                                class="gift-photo" style="width: 48%; height: auto;" />
+                        </div>
+                    </div>
+                    <div class="gift-info text-center">
+                        <span class="gift-badge">Gift 04</span>
+                        <h2 class="gift-title">Memories</h2>
+                        <p class="gift-desc">A collection of cherished moments.</p>
+                    </div>
+                </div>
+
+                <!-- Gift 5: New Photo Collection -->
+                <div class="gift-card glass" id="gift-card-5">
+                    <div class="gift-box-wrapper">
+                        <div class="gift-photos"
+                            style="display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; padding: 10px;">
+                            <img src="assets/photo5.jpg" alt="Photo 5" class="gift-photo"
+                                style="width: 48%; height: auto;" />
+                            <img src="assets/photo6.jpg" alt="Photo 6" class="gift-photo"
+                                style="width: 48%; height: auto;" />
+                            <img src="assets/photo7.jpg" alt="Photo 7" class="gift-photo"
+                                style="width: 48%; height: auto;" />
+                            <img src="assets/photo8.jpg" alt="Photo 8" class="gift-photo"
+                                style="width: 48%; height: auto;" />
+                        </div>
+                    </div>
+                    <div class="gift-info text-center">
+                        <span class="gift-badge">Gift 05</span>
+                        <h2 class="gift-title">New Memories</h2>
+                        <p class="gift-desc">More cherished moments to explore.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page Transition Button -->
+            <div class="page-footer text-center">
+                <button class="btn-primary btn-glow" id="btn-go-to-gallery">
+                    RITUS OF RITU
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= MODALS FOR GIFTS ================= -->
+
+        <!-- GIFT 1 MODAL: Heartfelt Letter -->
+        <div class="modal-overlay" id="modal-letter">
+            <div class="modal-card letter-card glass">
+                <button class="modal-close" aria-label="Close">&times;</button>
+                <div class="letter-container">
+                    <div class="letter-header">
+                        <div class="wax-seal">❤️</div>
+                        <h3 class="letter-date" id="live-date">june 14, 2026</h3>
+                    </div>
+                    <div class="letter-body">
+                        <p class="salutation">Dearest Bestie,</p>
+                        <p>
+                            Happy Birthday to the most amazing, incredible, and truly irreplaceable person in my life
+                            Ritu the Great 🤭💛
+
+                            Aaje Riti nai kav tane 🤭 akhir aaj taro divas chhe
+
+                        </p>
+                        <p>
+
+                            Today is all about celebrating you: your radiant smile, your beautiful heart, and the
+                            countless ways you make life feel warmer, lighter, and happier just by being in it.
+                            We’ve shared so many laughs, secret jokes, endless talks, chaos, memories, and moments that
+                            I’ll honestly never forget. Through highs and lows, you stood by me in a phase of life where
+                            I genuinely needed someone… and I can never explain how grateful I am that you came into my
+                            life
+
+
+                            Apde maybe ek j var malya chhie, pan e divas pan mane perfectly yaad chhe 🥹
+                            Jaldi madvu chhe tane… (ha ha tu kais "na" ik 😭)
+                        </p>
+                        <p>
+                            Thank you for being you, mari bestest friend.
+                            I’ll always be grateful to have you in my life.
+
+                            On your special day, I truly wish you all the happiness, love, success, peace, and adventure
+                            your heart can hold. A new phase of your life is about to begin college life ✨
+                            Enjoy karje, bhanje, maja karjeee, new memories banavje, and become super successful. Pachhi
+                            Luxembourg, London badhey javanu chhe ne 😃😉
+
+                            And remember this, I just want you to be the happiest person… with me or without me, idc.
+                            Your happiness will always matter to me the most.
+                        </p>
+                        <p>
+                            Ik hu tane bav heran karto hov chhu 🥲
+                            So ena mate sorry. Aaj thi vachan lav chhu ke hu tane heran na karvani puri try karis…
+
+                            (Jarak jarak to hale ne 😭)
+
+                            Thank you for every laugh, every conversation, every moment, and for somehow always keeping
+                            me sane. Here’s to celebrating many, many more birthdays together and laughing at our own
+                            stupid jokes forever 🥳💛
+
+                        </p>
+                        <p>
+
+                            Again, the very happiest birthday Ritiii hehehe 🥹✨
+
+
+                        </p>
+
+                        <p>
+
+
+                        </p>
+                        <p class="valediction">With all my love and wishes,</p>
+                        <p class="signature"> — Your cute lil bestfriend 🤧,
+                            Sukketu Kargathara💖</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GIFT 2 MODAL: Sticker Presentation -->
+        <div class="modal-overlay" id="modal-sticker">
+            <div class="modal-card sticker-modal-card glass text-center">
+                <button class="modal-close" aria-label="Close">&times;</button>
+                <h3 class="modal-title">You Found a Magic Sticker! 🌟</h3>
+                <p class="modal-subtitle">Hold and drag the sticker below to peel it! You can place it anywhere on your
+                    screen as a badge of our friendship.</p>
+
+                <div class="sticker-presenter">
+                    <div class="holographic-sticker-base" id="source-sticker">
+                        <img src="assets/WhatsApp Image 2026-05-29 at 12.38.27 PM.jpeg"
+                            alt="Holographic Besties Sticker" class="sticker-image">
+                        <div class="shimmer"></div>
+                    </div>
+                </div>
+
+                <div class="sticker-tip">
+                    <p class="tip-text">kaisa laga mera majakkkkk
+                        ✨ Drag it to move, double-click to scale it up/down! ✨</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- GIFT 3 MODAL: Candle Cake -->
+        <div class="modal-overlay" id="modal-cake">
+            <div class="modal-card cake-modal-card glass text-center">
+                <button class="modal-close" aria-label="Close">&times;</button>
+                <h3 class="modal-title">Make a Birthday Wish! 🎂</h3>
+                <p class="modal-subtitle" id="cake-instruction">Click or tap each of the 4 candles to blow them out!</p>
+
+                <!-- Interactive SVG Cake Container -->
+                <div class="cake-container">
+                    <svg class="birthday-cake" viewBox="0 0 300 300">
+                        <!-- Plate -->
+                        <ellipse cx="150" cy="250" rx="100" ry="15" fill="#e0aaff" opacity="0.6" stroke="#c77dff"
+                            stroke-width="2" />
+                        <ellipse cx="150" cy="250" rx="90" ry="10" fill="#ffffff" opacity="0.3" />
+
+                        <!-- Cake Body: Layer 1 (Bottom) -->
+                        <path d="M 65 240 L 65 190 Q 150 210 235 190 L 235 240 Q 150 260 65 240 Z" fill="#9d4edd" />
+                        <path d="M 65 190 Q 150 210 235 190 Q 150 175 65 190 Z" fill="#c77dff" />
+                        <!-- Cream Drips Layer 1 -->
+                        <path
+                            d="M 65 190 Q 80 205 95 190 Q 110 205 125 190 Q 140 210 150 190 Q 165 208 180 190 Q 195 205 210 190 Q 225 205 235 190 Q 150 175 65 190 Z"
+                            fill="#ffffff" opacity="0.9" />
+
+                        <!-- Cake Body: Layer 2 (Top) -->
+                        <path d="M 85 180 L 85 130 Q 150 148 215 130 L 215 180 Q 150 198 85 180 Z" fill="#e0aaff" />
+                        <path d="M 85 130 Q 150 148 215 130 Q 150 115 85 130 Z" fill="#f3c6f1" />
+                        <!-- Cream Drips Layer 2 -->
+                        <path
+                            d="M 85 130 Q 100 145 115 130 Q 130 145 145 130 Q 160 148 170 130 Q 185 145 200 130 Q 210 140 215 130 Q 150 115 85 130 Z"
+                            fill="#ffffff" opacity="0.9" />
+
+                        <!-- Decorative Sprinkles / Frosting details -->
+                        <circle cx="110" cy="165" r="4" fill="#ff9ebb" />
+                        <circle cx="150" cy="172" r="4" fill="#a9def9" />
+                        <circle cx="190" cy="165" r="4" fill="#e4c1f9" />
+
+                        <circle cx="120" cy="215" r="5" fill="#fcf6bd" />
+                        <circle cx="150" cy="225" r="5" fill="#d0f4de" />
+                        <circle cx="180" cy="215" r="5" fill="#ffac97" />
+
+                        <!-- Candle 1 (Far Left) -->
+                        <g class="candle" id="candle-1" data-blown="false">
+                            <rect x="105" y="90" width="8" height="40" rx="3" fill="#ff9ebb" />
+                            <rect x="105" y="90" width="8" height="8" rx="1" fill="#ff7096" />
+                            <line x1="109" y1="90" x2="109" y2="82" stroke="#4a4a4a" stroke-width="2" />
+                            <!-- Candle Flame -->
+                            <path class="flame" d="M 109 82 Q 103 72 109 60 Q 115 72 109 82 Z" fill="#ffb703" />
+                            <path class="flame-inner" d="M 109 82 Q 106 75 109 68 Q 112 75 109 82 Z" fill="#ff0000" />
+                        </g>
+
+                        <!-- Candle 2 (Middle Left) -->
+                        <g class="candle" id="candle-2" data-blown="false">
+                            <rect x="132" y="80" width="8" height="50" rx="3" fill="#a9def9" />
+                            <rect x="132" y="80" width="8" height="8" rx="1" fill="#70cbf9" />
+                            <line x1="136" y1="80" x2="136" y2="72" stroke="#4a4a4a" stroke-width="2" />
+                            <!-- Candle Flame -->
+                            <path class="flame" d="M 136 72 Q 130 62 136 50 Q 142 62 136 72 Z" fill="#ffb703" />
+                            <path class="flame-inner" d="M 136 72 Q 133 65 136 58 Q 139 65 136 72 Z" fill="#ff0000" />
+                        </g>
+
+                        <!-- Candle 3 (Middle Right) -->
+                        <g class="candle" id="candle-3" data-blown="false">
+                            <rect x="160" y="80" width="8" height="50" rx="3" fill="#e4c1f9" />
+                            <rect x="160" y="80" width="8" height="8" rx="1" fill="#cc99f9" />
+                            <line x1="164" y1="80" x2="164" y2="72" stroke="#4a4a4a" stroke-width="2" />
+                            <!-- Candle Flame -->
+                            <path class="flame" d="M 164 72 Q 158 62 164 50 Q 170 62 164 72 Z" fill="#ffb703" />
+                            <path class="flame-inner" d="M 164 72 Q 161 65 164 58 Q 167 65 164 72 Z" fill="#ff0000" />
+                        </g>
+
+                        <!-- Candle 4 (Far Right) -->
+                        <g class="candle" id="candle-4" data-blown="false">
+                            <rect x="187" y="90" width="8" height="40" rx="3" fill="#fcf6bd" />
+                            <rect x="187" y="90" width="8" height="8" rx="1" fill="#f9ea70" />
+                            <line x1="191" y1="90" x2="191" y2="82" stroke="#4a4a4a" stroke-width="2" />
+                            <!-- Candle Flame -->
+                            <path class="flame" d="M 191 82 Q 185 72 191 60 Q 197 72 191 82 Z" fill="#ffb703" />
+                            <path class="flame-inner" d="M 191 82 Q 188 75 191 68 Q 194 75 191 82 Z" fill="#ff0000" />
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="wish-success-message hidden" id="wish-success-message">
+                    <h4 class="sparkle-text">🌈 Sparkles & Magic! 🌈</h4>
+                    <p>May your wish fly high and come true! 🎵</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <!-- ================= PAGE 3: POLAROID PHOTO GALLERY ================= -->
+    <section id="page-gallery" class="page">
+        <div class="container">
+            <header class="gallery-header text-center">
+                <button class="btn-back" id="btn-back-to-dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="arrow-icon">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12,19 5,12 12,5"></polyline>
+                    </svg>
+                    Gifts Dashboard
+                </button>
+                <h1 class="title-main gallery-title">RITUS OF RITU (iykyk)</h1>
+                <p class="subtitle">hehehe</p>
+            </header>
+
+            <!-- The Polaroid Masonry Wall -->
+            <div class="polaroid-wall" id="polaroid-wall">
+                <!-- Polaroid 1 -->
+                <div class="polaroid-card" style="--rotation: -3deg;">
+                    <div class="polaroid-img-frame">
+                        <img src="assets/trashed-1782370402-IMG_20260114_130016_132.jpg" alt="Chasing Sunsets"
+                            class="polaroid-img">
+                    </div>
+                    <div class="polaroid-caption">The Great Ritu</div>
+                </div>
+
+                <!-- Polaroid 2 -->
+                <div class="polaroid-card" style="--rotation: 2deg;">
+                    <div class="polaroid-img-frame">
+                        <img src="assets/IMG_20260404_195646_100.jpg" alt="Endless Coffee Talks" class="polaroid-img">
+                    </div>
+                    <div class="polaroid-caption">self obsessed Ritu</div>
+                </div>
+
+                <!-- Polaroid 3 -->
+                <div class="polaroid-card" style="--rotation: -1.5deg;">
+                    <div class="polaroid-img-frame">
+                        <img src="assets/trashed-1782370405-IMG_20260522_180814_676.jpg"
+                            alt="To More Magical Celebrations" class="polaroid-img">
+                    </div>
+                    <div class="polaroid-caption">Ritu the real baddie</div>
+                </div>
+
+                <div class="polaroid-card" style="--rotation: -3deg;">
+                    <div class="polaroid-img-frame">
+                        <img src="assets/trashed-1782370405-Snapchat-1090650622.jpg" alt="Chasing Sunsets"
+                            class="polaroid-img">
+                    </div>
+                    <div class="polaroid-caption">The chasmish Ritu</div>
+                </div>
+
+                <div class="polaroid-card" style="--rotation: -3deg;">
+                    <div class="polaroid-img-frame">
+                        <img src="assets/trashed-1782370405-IMG_20260211_150315_390.jpg" alt="Chasing Sunsets"
+                            class="polaroid-img">
+                    </div>
+                    <div class="polaroid-caption">The joker Ritu</div>
+                </div>
+
+                <div class="polaroid-card" style="--rotation: -3deg;">
+                    <div class="polaroid-img-frame">
+                        <img src="assets/trashed-1782370405-IMG_20251001_063456_727.jpg" alt="Chasing Sunsets"
+                            class="polaroid-img">
+                    </div>
+                    <div class="polaroid-caption">Navratri lover Ritu</div>
+                </div>
+
+                <div class="polaroid-card" style="--rotation: -3deg;">
+                    <div class="polaroid-img-frame">
+                        <img src="assets/trashed-1782370404-IMG_20260525_113108_116.jpg" alt="Chasing Sunsets"
+                            class="polaroid-img">
+                    </div>
+                    <div class="polaroid-caption">Ritu baught new kurtiii</div>
+                </div>
+
+                <div class="polaroid-card" style="--rotation: -3deg;">
+                    <div class="polaroid-img-frame">
+                        <img src="assets/trashed-1782370403-IMG_20260410_173538_292.jpg" alt="Chasing Sunsets"
+                            class="polaroid-img">
+                    </div>
+                    <div class="polaroid-caption">PFP vadi Ritu</div>
+                </div>
+
+                <div class="polaroid-card" style="--rotation: -3deg;">
+                    <div class="polaroid-img-frame">
+                        <img src="assets/trashed-1782370401-IMG_20260323_231930_615.jpg" alt="Chasing Sunsets"
+                            class="polaroid-img">
+                    </div>
+                    <div class="polaroid-caption">farva gai Ritu</div>
+                </div>
+
+                <div class="polaroid-card" style="--rotation: -3deg;">
+                    <div class="polaroid-img-frame">
+                        <img src="assets/IMG_20260525_113058_742.jpg" alt="Chasing Sunsets" class="polaroid-img">
+                    </div>
+                    <div class="polaroid-caption">Ritu aur AI ka kamal</div>
+                </div>
+
+                <div class="polaroid-card" style="--rotation: -3deg;">
+                    <div class="polaroid-img-frame">
+                        <img src="assets/IMG_20260210_162640_629.jpg" alt="Chasing Sunsets" class="polaroid-img">
+                    </div>
+                    <div class="polaroid-caption">Ritu e hairs straight karayaaaa</div>
+                </div>
+
+                <div class="polaroid-card" style="--rotation: -3deg;">
+                    <div class="polaroid-img-frame">
+                        <img src="assets/Screenshot_20260528-225007~2.png" alt="Chasing Sunsets" class="polaroid-img">
+                    </div>
+                    <div class="polaroid-caption">Ritu in vrindavan</div>
+                </div>
+
+                <div class="polaroid-card" style="--rotation: -3deg;">
+                    <div class="polaroid-img-frame">
+                        <img src="assets/IMG_20250518_004211_120.jpg" alt="Chasing Sunsets" class="polaroid-img">
+                    </div>
+                    <div class="polaroid-caption">maker of this site hehehe</div>
+                </div>
+
+                <!-- Polaroid Uploader Box (Dynamic Photo Adder) -->
+                <div class="polaroid-card uploader-card" style="--rotation: 3deg;">
+                    <div class="uploader-box" id="uploader-box">
+                        <input type="file" id="file-input" accept="image/*" class="file-input">
+                        <div class="uploader-content">
+                            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21,15 16,10 5,21"></polyline>
+                            </svg>
+                            <span>Add Our Memory</span>
+                            <span class="upload-subtext">Click or Drag & Drop</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lightbox Zoom Modal -->
+        <div class="modal-overlay" id="modal-lightbox">
+            <div class="lightbox-wrapper">
+                <button class="modal-close lightbox-close" aria-label="Close">&times;</button>
+                <div class="polaroid-card expanded-polaroid">
+                    <div class="polaroid-img-frame expanded-frame">
+                        <img src="" alt="" id="lightbox-img" class="polaroid-img">
+                    </div>
+                    <div class="polaroid-caption expanded-caption" id="lightbox-caption">Caption</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Prompt for Upload Caption -->
+    <div class="custom-prompt glass hidden" id="custom-prompt">
+        <div class="prompt-content">
+            <h3>Give your memory a name!</h3>
+            <input type="text" id="prompt-input" placeholder="e.g. A crazy night out... 🍕" maxlength="40">
+            <div class="prompt-buttons">
+                <button class="btn-primary" id="btn-prompt-submit">Save Memory</button>
+                <button class="btn-secondary" id="btn-prompt-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Web Audio & Particles JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
